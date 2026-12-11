@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="eGrocer fruit and vegetable shop">
+  <title>Basket | eGrocer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="basket">
+
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="/shop.html"><img src="/img/egrocer-logo.png" width="167" height="50" alt="eGrocer"></a>
+    <nav aria-label="Main navigation">
+      <a href="/shop.html">Shop</a>
+      <a href="/basket.html" aria-current="page">Basket <span id="basket-count" class="count" aria-label="items in basket">0</span></a>
+      <a href="/invoice.html">Orders</a>
+    </nav>
+    <div class="account">
+      <span id="account-email"></span>
+      <button id="logout" type="button" class="button quiet">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <a class="back" href="/shop.html">← Continue shopping</a>
+  <h1>Your basket</h1>
+  <p class="muted">Review your items before placing an order.</p>
+  <p id="status" class="status" role="status"></p>
+  <div class="split">
+    <section id="basket-items" class="basket-list" aria-label="Basket items"></section>
+    <aside class="panel summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Order summary</h2>
+      <p id="basket-total" class="total">£0.00</p>
+      <a id="checkout" class="button primary" href="/order.html" hidden>Checkout</a>
+      <button id="clear" type="button" class="button quiet" disabled>Clear basket</button>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer shell">© 2026</footer>
+</body>
+</html>

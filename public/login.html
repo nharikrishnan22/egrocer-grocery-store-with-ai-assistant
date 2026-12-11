@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="eGrocer fruit and vegetable shop">
+  <title>Sign in | eGrocer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="login">
+<header class="site-header"><div class="shell topbar"><img class="brand" src="/img/egrocer-logo.png" width="167" height="50" alt="eGrocer"></div></header>
+
+<main class="shell login-layout">
+  <section class="login-intro" aria-labelledby="welcome">
+    <p class="eyebrow">THE EGROCER SHOP</p>
+    <h1 id="welcome">Fresh produce,<br>by the basket.</h1>
+    <p>Sign in to shop and find your past orders.</p>
+    <div class="produce-strip" aria-hidden="true">
+      <img src="/img/tomatoes.jpg" alt="">
+      <img src="/img/carrots.jpg" alt="">
+      <img src="/img/cherries.jpg" alt="">
+    </div>
+  </section>
+  <section class="panel login-panel" aria-labelledby="auth-heading">
+    <h2 id="auth-heading">Sign in</h2>
+    <p class="muted" id="auth-description">Enter the email and password for your account.</p>
+    <form id="auth-form" method="post" action="/login.html">
+      <label>Email address <input type="email" name="email" required autocomplete="username" maxlength="254"></label>
+      <label>Password <input type="password" name="password" required autocomplete="current-password" maxlength="128" aria-describedby="password-hint"></label>
+      <small id="password-hint" hidden>Use 12 to 128 characters.</small>
+      <button class="button primary" type="submit" id="auth-submit">Sign in</button>
+      <button class="button quiet" type="button" id="auth-toggle">Create an account</button>
+      <p id="status" class="status" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer class="site-footer shell">© 2026</footer>
+</body>
+</html>

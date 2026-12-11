@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="eGrocer fruit and vegetable shop">
+  <title>Shop | eGrocer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="shop">
+
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="/shop.html"><img src="/img/egrocer-logo.png" width="167" height="50" alt="eGrocer"></a>
+    <nav aria-label="Main navigation">
+      <a href="/shop.html" aria-current="page">Shop</a>
+      <a href="/basket.html">Basket <span id="basket-count" class="count" aria-label="items in basket">0</span></a>
+      <a href="/invoice.html">Orders</a>
+    </nav>
+    <div class="account">
+      <span id="account-email"></span>
+      <button id="logout" type="button" class="button quiet">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">FRUIT &amp; VEGETABLES</p>
+    <h1>Shop fresh produce</h1>
+    <p>Pick your favourites and set the quantity you’d like.</p>
+  </section>
+  <div class="section-heading">
+    <h2>Browse produce</h2>
+    <label class="search">Search produce <input type="search" id="product-search" autocomplete="off" placeholder="e.g. carrots, fruit, red" aria-controls="products"></label>
+    <a class="button quiet" href="/basket.html">View basket <span id="shop-total"></span></a>
+  </div>
+  <p id="status" class="status" role="status"></p>
+  <section id="products" class="product-grid" aria-label="Produce catalogue"></section>
+  <p id="no-results" class="panel no-results" hidden></p>
+</main>
+<button id="chat-open" type="button" class="button primary chat-open" aria-controls="chat" aria-expanded="false" hidden>Ask the assistant</button>
+<section id="chat" class="chat" aria-labelledby="chat-heading" hidden>
+  <div class="chat-header">
+    <h2 id="chat-heading">Shopping assistant</h2>
+    <button id="chat-new" type="button" class="button quiet">New chat</button>
+    <button id="chat-close" type="button" class="button quiet" aria-label="Close the assistant">Close</button>
+  </div>
+  <div id="chat-log" class="chat-log" aria-live="polite"></div>
+  <form id="chat-form" class="chat-form">
+    <label for="chat-message" class="visually-hidden">Message</label>
+    <input id="chat-message" name="message" type="text" maxlength="500" autocomplete="off" placeholder="e.g. what’s under £1?" required>
+    <button id="chat-send" type="submit" class="button primary">Send</button>
+  </form>
+  <p class="chat-note">AI answers can be wrong. Prices on the product cards are what you pay.</p>
+</section>
+<footer class="site-footer shell">© 2026</footer>
+</body>
+</html>

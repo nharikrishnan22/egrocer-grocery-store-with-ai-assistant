@@ -1,0 +1,4 @@
+data/
+.egrocer-test-*/
+node_modules/
+.claude/settings.local.json

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="eGrocer fruit and vegetable shop">
+  <title>Checkout | eGrocer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="order">
+
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="/shop.html"><img src="/img/egrocer-logo.png" width="167" height="50" alt="eGrocer"></a>
+    <nav aria-label="Main navigation">
+      <a href="/shop.html">Shop</a>
+      <a href="/basket.html">Basket <span id="basket-count" class="count" aria-label="items in basket">0</span></a>
+      <a href="/invoice.html">Orders</a>
+    </nav>
+    <div class="account">
+      <span id="account-email"></span>
+      <button id="logout" type="button" class="button quiet">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <a class="back" href="/basket.html">← Back to basket</a>
+  <h1>Checkout</h1>
+  <p id="status" class="status" role="status"></p>
+  <div class="split">
+    <form id="order-form" class="panel" method="post" action="/order.html">
+      <h2>Delivery address</h2>
+      <div class="fields">
+        <label>Title <select name="title" autocomplete="honorific-prefix">
+          <option value="">Select a title (optional)</option><option>Mr</option><option>Mrs</option><option>Ms</option><option>Miss</option><option>Dr</option>
+        </select></label>
+        <label>First name <input name="firstname" autocomplete="given-name" maxlength="80" required></label>
+        <label>Surname <input name="surname" autocomplete="family-name" maxlength="80" required></label>
+        <label>House number or name <input name="number" maxlength="30" required></label>
+        <label>Street <input name="street" autocomplete="address-line1" maxlength="120" required></label>
+        <label>Postcode <input name="postcode" autocomplete="postal-code" maxlength="20" required></label>
+        <label>City <input name="city" autocomplete="address-level2" maxlength="80" required></label>
+        <label>Country <input name="country" autocomplete="country-name" maxlength="80" required></label>
+      </div>
+      <p class="callout"><strong>Demo checkout</strong><br>No payment is collected.</p>
+      <button class="button primary" id="place-order" type="submit" disabled>Place demo order</button>
+    </form>
+    <aside class="panel summary">
+      <h2>Order summary</h2>
+      <div id="order-summary"></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer shell">© 2026</footer>
+</body>
+</html>
