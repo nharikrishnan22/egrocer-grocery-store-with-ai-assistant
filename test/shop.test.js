@@ -4,9 +4,11 @@ import { randomUUID } from 'node:crypto';
 import { fixture, sessionCookie } from './fixture.js';
 
 const address = {
-  title: 'Dr', firstname: 'Alice', surname: "O'Connor", number: '2B',
-  street: 'Market Street', postcode: 'CV1 1AA', city: 'Coventry', country: 'United Kingdom'
+  title: 'Dr', firstname: 'Alice', surname: "O'Connor", line1: '2B Market Street',
+  line2: 'Flat 4', city: 'Coventry', postcode: 'cv11aa'
 };
+// The address as the server saves it: postcode tidied and the country added.
+const savedAddress = { ...address, postcode: 'CV1 1AA', country: 'United Kingdom' };
 
 test('the catalogue retains the eight products and serves the supplied images', async t => {
   const { request, register } = await fixture(t);
@@ -64,7 +66,7 @@ test('checkout atomically creates one private invoice and clears the basket', as
   assert.equal(first.id, second.id);
   assert.equal(first.totalPence, 597);
   assert.equal(first.lines[0].quantity, 3);
-  assert.deepEqual(first.address, address);
+  assert.deepEqual(first.address, savedAddress);
   assert.equal((await (await request('/api/basket', { cookie: alice })).json()).count, 0);
   await restart();
   assert.equal((await (await checkout()).json()).id, first.id);
@@ -76,6 +78,42 @@ test('checkout atomically creates one private invoice and clears the basket', as
   assert.equal(list.length, 1);
   assert.equal(list[0].id, first.id);
   assert.deepEqual(await (await request('/api/orders', { cookie: bob })).json(), []);
+});
+
+test('checkout names the address field that needs fixing', async t => {
+  const { request, register } = await fixture(t);
+  const cookie = sessionCookie(await register());
+  await request('/api/basket/apples', { method: 'PUT', body: { quantity: 1 }, cookie });
+  const checkout = async changes => {
+    const response = await request('/api/orders', {
+      method: 'POST', body: { address: { ...address, ...changes }, requestId: randomUUID() }, cookie
+    });
+    return { status: response.status, body: await response.json() };
+  };
+  assert.deepEqual(await checkout({ firstname: '   ' }),
+    { status: 400, body: { error: 'Enter your first name.', field: 'firstname' } });
+  assert.deepEqual(await checkout({ line1: undefined }),
+    { status: 400, body: { error: 'Enter the first line of your address.', field: 'line1' } });
+  assert.deepEqual(await checkout({ city: 'x'.repeat(81) }),
+    { status: 400, body: { error: 'Town or city must be 80 characters or fewer.', field: 'city' } });
+  assert.deepEqual(await checkout({ title: 'Lord' }),
+    { status: 400, body: { error: 'Choose a title from the list.', field: 'title' } });
+  for (const postcode of ['hello', '12345', 'CV1', 'CV1 1AAA', '75008']) {
+    assert.deepEqual(await checkout({ postcode }),
+      { status: 400, body: { error: 'Enter a full UK postcode, such as SW1A 1AA.', field: 'postcode' } }, postcode);
+  }
+  // Only UK addresses are taken, so the old house number, street and country fields are refused.
+  for (const changes of [{ country: 'France' }, { number: '2B' }, { street: 'Market Street' }]) {
+    assert.equal((await checkout(changes)).status, 400);
+  }
+  for (const [postcode, saved] of [['sw1a 1aa', 'SW1A 1AA'], ['M1  1AE', 'M1 1AE'], ['b338th', 'B33 8TH'], ['EC1A1BB', 'EC1A 1BB']]) {
+    await request('/api/basket/apples', { method: 'PUT', body: { quantity: 1 }, cookie });
+    const placed = await checkout({ postcode, title: undefined, line2: undefined });
+    assert.equal(placed.status, 201, postcode);
+    assert.equal(placed.body.address.postcode, saved);
+    assert.equal(placed.body.address.title, '');
+    assert.equal(placed.body.address.line2, '');
+  }
 });
 
 test('another user cannot access an invoice and receives the same error as a missing invoice', async t => {

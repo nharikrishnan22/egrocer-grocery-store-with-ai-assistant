@@ -88,6 +88,12 @@ input, select { width: 100%; min-width: 0; padding: .58rem .65rem; min-height: 4
 .total { font-size: 1.55rem; font-weight: 750; }
 .summary .button { display: flex; width: 100%; margin-top: .55rem; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; }
+.field { display: grid; align-content: start; gap: .3rem; }
+.field.wide { grid-column: 1 / -1; }
+.field .narrow { max-width: 16rem; }
+.field-error { color: #9c3026; font-weight: 650; font-size: .9rem; margin: 0; }
+.field-error:empty { display: none; }
+[aria-invalid="true"] { border: 2px solid #9c3026; }
 .callout { background: #eaf3e9; border-radius: .55rem; padding: .75rem .9rem; margin-block: 1rem; }
 .summary-lines { margin: .75rem 0; padding-left: 1.2rem; }
 .order-link { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: 1rem; }

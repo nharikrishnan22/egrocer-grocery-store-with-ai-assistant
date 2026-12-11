@@ -154,7 +154,7 @@ export function createApp({
       throw new HttpError(404, 'Page not found.');
     } catch (error) {
       if (!(error instanceof HttpError)) console.error(error);
-      json(res, error.status ?? 500, { error: error.status ? error.message : 'Something went wrong.' }, error.headers);
+      json(res, error.status ?? 500, error.status ? { error: error.message, ...error.details } : { error: 'Something went wrong.' }, error.headers);
     }
   });
   server.on('close', () => db.close());

@@ -99,7 +99,7 @@ You can set other options, such as `OPENAI_MODEL` or `PORT`, in the same way as 
 3. Search for produce by name, for example “carrots”, “bannana” or “fruit”.
 4. If the assistant is on, select **Ask the assistant** and ask something like “what’s under £1?”.
 5. Add items to your basket. On the **Basket** page, change quantities or remove items.
-6. Enter a delivery address and place a demo order.
+6. Enter a UK delivery address and place a demo order.
 7. Open **Orders** to revisit an order or print its invoice.
 8. Sign out and sign in again to check that your basket and order history are kept.
 

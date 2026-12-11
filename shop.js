@@ -1,13 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { HttpError } from './http-error.js';
-import { products, calculateTotals } from './public/model.js';
+import { products, calculateTotals, addressFields, validateAddress } from './public/model.js';
 
 const catalog = new Map(products.map(product => [product.id, product]));
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const addressFields = {
-  title: 10, firstname: 80, surname: 80, number: 30,
-  street: 120, postcode: 20, city: 80, country: 80
-};
 
 function validateCheckout(body) {
   if (Object.keys(body).some(key => key !== 'address' && key !== 'requestId') ||
@@ -16,16 +12,8 @@ function validateCheckout(body) {
       Object.keys(body.address).some(key => !Object.hasOwn(addressFields, key))) {
     throw new HttpError(400, 'Enter your delivery address. This demo does not accept card details.');
   }
-  const address = {};
-  for (const [field, maxLength] of Object.entries(addressFields)) {
-    const raw = body.address[field] ?? (field === 'title' ? '' : undefined);
-    const value = typeof raw === 'string' ? raw.trim() : '';
-    if ((!value && field !== 'title') || value.length > maxLength ||
-        (field === 'title' && !['', 'Mr', 'Mrs', 'Ms', 'Miss', 'Dr'].includes(value))) {
-      throw new HttpError(400, 'Enter a complete delivery address.');
-    }
-    address[field] = value;
-  }
+  const { address, errors } = validateAddress(body.address);
+  if (errors.length) throw new HttpError(400, errors[0].message, undefined, { field: errors[0].field });
   return { address, requestId: body.requestId.toLowerCase() };
 }
 

@@ -1,4 +1,5 @@
 import { bindChat } from '/chat.js';
+import { validateAddress } from '/model.js';
 
 const page = document.body.dataset.page;
 const byId = id => document.getElementById(id);
@@ -34,7 +35,7 @@ async function api(path, method = 'GET', body) {
   const data = await response.json();
   if (!response.ok) {
     if (response.status === 401 && page !== 'login') location.replace('/login.html');
-    throw new Error(data.error);
+    throw Object.assign(new Error(data.error), { field: data.field });
   }
   return data;
 }
@@ -344,19 +345,44 @@ function bindOrder(basket) {
   const submit = byId('place-order');
   const requestId = crypto.randomUUID();
   submit.disabled = false;
+  // Editing a field clears its error until the next attempt to place the order.
+  form.addEventListener('input', event => showFieldError(event.target, ''));
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;
+    const address = Object.fromEntries(new FormData(form));
+    const { errors } = validateAddress(address);
+    showAddressErrors(form, errors);
+    if (errors.length) {
+      report(errors.length === 1 ? errors[0].message : 'Check the ' + errors.length + ' highlighted fields.', true);
+      return;
+    }
     submit.disabled = true;
     report('Placing your order…');
     try {
-      const order = await api('/orders', 'POST', { requestId, address: Object.fromEntries(new FormData(form)) });
+      const order = await api('/orders', 'POST', { requestId, address });
       location.assign('/invoice.html?id=' + encodeURIComponent(order.id));
     } catch (error) {
       report(error.message, true);
+      if (error.field) showAddressErrors(form, [{ field: error.field, message: error.message }]);
       submit.disabled = false;
     }
   });
+}
+
+// Marks each field that needs fixing, with its message underneath, and moves to the first one.
+function showAddressErrors(form, errors) {
+  for (const field of form.querySelectorAll('input, select')) showFieldError(field, '');
+  for (const { field, message } of errors) showFieldError(form.elements[field], message);
+  if (errors.length) form.elements[errors[0].field].focus();
+}
+
+function showFieldError(field, message) {
+  const error = byId(field.id + '-error');
+  if (!error) return;
+  error.textContent = message;
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
 }
 
 async function showInvoice() {
@@ -390,12 +416,12 @@ async function showInvoice() {
   const panel = node('div', undefined, 'panel');
   const address = node('address');
   const delivery = order.address;
+  // Orders placed before address lines 1 and 2 existed have a house number and street instead.
+  const street = delivery.line1 ? [delivery.line1, delivery.line2] : [delivery.number + ' ' + delivery.street];
   for (const line of [
     [delivery.title, delivery.firstname, delivery.surname].filter(Boolean).join(' '),
-    delivery.number + ' ' + delivery.street,
-    delivery.city + ' ' + delivery.postcode,
-    delivery.country
-  ]) address.append(node('div', line));
+    ...street, delivery.city, delivery.postcode, delivery.country
+  ].filter(Boolean)) address.append(node('div', line));
   const table = node('table', undefined, 'invoice-table');
   const head = table.createTHead().insertRow();
   for (const label of ['Item', 'Quantity', 'Unit price', 'Subtotal']) {
