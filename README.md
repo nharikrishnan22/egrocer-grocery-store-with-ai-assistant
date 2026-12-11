@@ -155,23 +155,23 @@ Each model call is also capped at 1,000 tokens. That leaves room for reasoning a
 
 All endpoints take and return JSON. Every endpoint except register, login and logout needs the session cookie set when you register or sign in.
 
-| Method | Endpoint | Sign-in needed | Description |
-| --- | --- | --- | --- |
-| `POST` | `/api/register` | No | Create an account and sign in |
-| `POST` | `/api/login` | No | Sign in |
-| `POST` | `/api/logout` | No | Sign out and end the session |
-| `GET` | `/api/me` | Yes | Get the signed-in customer’s email |
-| `GET` | `/api/products` | Yes | List the catalogue |
-| `GET` | `/api/search?q=…` | Yes | Search products by name, typo, slang or category |
-| `GET` | `/api/basket` | Yes | Get the basket with line subtotals and total |
-| `PUT` | `/api/basket/:productId` | Yes | Set an item’s quantity (0 removes it) |
-| `DELETE` | `/api/basket` | Yes | Empty the basket |
-| `POST` | `/api/orders` | Yes | Check out and place an order |
-| `GET` | `/api/orders` | Yes | List past orders, newest first |
-| `GET` | `/api/orders/:id` | Yes | Get one order for its invoice |
-| `GET` | `/api/chat` | Yes | Get the assistant conversation, and whether the assistant is on |
-| `POST` | `/api/chat` | Yes | Send a message to the shopping assistant |
-| `DELETE` | `/api/chat` | Yes | Clear the assistant conversation |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/register` | Create an account and sign in |
+| `POST` | `/api/login` | Sign in |
+| `POST` | `/api/logout` | Sign out and end the session |
+| `GET` | `/api/me` | Get the signed-in customer’s email |
+| `GET` | `/api/products` | List the catalogue |
+| `GET` | `/api/search?q=…` | Search products by name, typo, slang or category |
+| `GET` | `/api/basket` | Get the basket with line subtotals and total |
+| `PUT` | `/api/basket/:productId` | Set an item’s quantity (0 removes it) |
+| `DELETE` | `/api/basket` | Empty the basket |
+| `POST` | `/api/orders` | Check out and place an order |
+| `GET` | `/api/orders` | List past orders, newest first |
+| `GET` | `/api/orders/:id` | Get one order for its invoice |
+| `GET` | `/api/chat` | Get the assistant conversation, and whether the assistant is on |
+| `POST` | `/api/chat` | Send a message to the shopping assistant |
+| `DELETE` | `/api/chat` | Clear the assistant conversation |
 
 ## Tests
 
