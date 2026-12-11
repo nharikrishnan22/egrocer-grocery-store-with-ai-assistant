@@ -42,8 +42,6 @@ The assistant uses a large language model (OpenAI’s `gpt-5.4-mini` by default)
 
 You need Node.js 24.15 or later. Check your version with `node --version`.
 
-### Search only
-
 In the project folder, run:
 
 ```sh
@@ -51,46 +49,23 @@ npm install
 npm start
 ```
 
-### With the shopping assistant
+This runs the shop with search only.
 
-The assistant needs an OpenAI API key, which you can create at https://platform.openai.com/api-keys. Replace `sk-...` below with your key.
+### Turning on the shopping assistant
 
-**macOS / Linux (bash or zsh)**
+The assistant needs an OpenAI API key, which you can create at https://platform.openai.com/api-keys.
 
-```sh
-npm install
-export OPENAI_API_KEY="sk-..."
-npm start
-```
+1. Copy `.env.example` to a new file called `.env`. On macOS or Linux, run `cp .env.example .env`. On Windows, run `copy .env.example .env`.
+2. Open `.env` and paste your key after `OPENAI_API_KEY=`.
+3. Start the shop again with `npm start`.
 
-**Windows PowerShell**
-
-```powershell
-npm install
-$env:OPENAI_API_KEY = "sk-..."
-npm start
-```
-
-**Windows Command Prompt**
-
-```bat
-npm install
-set OPENAI_API_KEY=sk-...
-npm start
-```
-
-These commands set the key only for the current terminal window. To keep it for new windows:
-
-- **macOS / Linux:** add the `export` line to `~/.zshrc` or `~/.bashrc`.
-- **Windows:** run `setx OPENAI_API_KEY "sk-..."` once, then open a new terminal.
-
-Never put the key in a file that is committed to the repository.
+The shop reads `.env` with Node’s built-in support, so there’s no extra package. Git ignores `.env`, so your key won’t be committed. Never put the key in `.env.example`, which is committed.
 
 ### After starting
 
 Open http://localhost:3001. If the key was set, the shop page shows an **Ask the assistant** button. Without a key, the shop runs with search only and the button is hidden. Press **Ctrl+C** in the terminal to stop the shop.
 
-You can set other options, such as `OPENAI_MODEL` or `PORT`, in the same way as the key. The database is created at `data/egrocer.sqlite` the first time the shop starts. See [Configuration](#configuration) for other settings.
+You can set other options, such as `OPENAI_MODEL` or `PORT`, in `.env` too. The database is created at `data/egrocer.sqlite` the first time the shop starts. See [Configuration](#configuration) for other settings.
 
 ## How to use
 
@@ -208,6 +183,8 @@ Browser interaction and the real model’s answers aren’t covered.
 Baskets and invoices belong to a single account. The server stores money as integer pence, and saves a copy of each invoice when it creates the order. Each checkout request carries an ID, so if the same submission arrives more than once, even at the same time, every copy returns the same order. Sessions use a random token in an HttpOnly, SameSite cookie, and the database stores only a hash of the token.
 
 ## Configuration
+
+Set these in `.env`, or in the terminal before `npm start`. A value set in the terminal takes priority over `.env`.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |

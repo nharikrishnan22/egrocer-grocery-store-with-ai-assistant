@@ -174,6 +174,13 @@ async function sendFile(res, method, path) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Settings can go in a .env file next to this one. Anything already set in the terminal wins.
+  // The tests import createApp without running this block, so they never read .env.
+  try {
+    process.loadEnvFile(fileURLToPath(new URL('.env', import.meta.url)));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   const host = process.env.HOST ?? '127.0.0.1';
   const port = Number(process.env.PORT ?? 3001);
   // The shopping assistant is optional: without an API key the shop runs with search only.
@@ -188,6 +195,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   });
   server.listen(port, host, () => {
     console.log('eGrocer is listening at http://' + host + ':' + server.address().port);
-    console.log(llm ? 'Shopping assistant: ' + model : 'Shopping assistant off: set OPENAI_API_KEY to turn it on.');
+    console.log(llm ? 'Shopping assistant: ' + model : 'Shopping assistant off: add OPENAI_API_KEY to .env to turn it on.');
   });
 }
