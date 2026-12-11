@@ -47,22 +47,19 @@ You can set other options, such as `OPENAI_MODEL` or `PORT`, in `.env` too. The 
 ## How to use
 
 1. Open http://localhost:3001.
-2. Select **Create an account**. Enter an email address and choose a password of at least 12 characters. Registering also signs you in.
+2. Select **Create an account**. Enter an email address and choose a password of at least 12 characters.
 3. Search for produce by name, for example “carrots”, “bannana” or “fruit”.
 4. If the assistant is on, select **Ask the assistant** and ask something like “what’s under £1?”.
 5. Add items to your basket. On the **Basket** page, change quantities or remove items.
 6. Enter a UK delivery address and place a demo order.
 7. Open **Orders** to revisit an order or print its invoice.
-8. Sign out and sign in again to check that your basket and order history are kept.
-
-Use a made-up email address and delivery address when testing. The checkout doesn’t ask for card details or take payment. Totals use the catalogue’s demo prices and don’t include VAT.
 
 <!-- Screenshot: an assistant reply with product suggestions, e.g. docs/assistant.png -->
 ![The shopping assistant suggesting products](docs/assistant.png)
 
 ## Search
 
-Search responds instantly and doesn’t use a model. It matches in two ways:
+Search doesn’t use a model. It matches in two ways:
 
 1. **Names.** A product name, including a typo or slang (“bannana”, “potatos”, “spuds”), returns exactly those products. So does a category on its own, such as “fruit” or “veg”.
 2. **Partial names.** Every word of the query must be the start of a product name, so “carr” finds carrots and “cherr” finds cherries.
@@ -79,33 +76,17 @@ The assistant sends each message to a language model (OpenAI’s `gpt-5.4-mini` 
 | `view_basket` | Reads the customer’s basket. |
 | `show_products` | Attaches product suggestions, which the shop shows with **Add** buttons. |
 
-The model never changes the basket or sets a price. **Add** puts the product in the basket the same way the shop page does, so prices always come from the server. Any product id the model suggests is checked against the catalogue.
-
-Each customer’s conversation is stored in SQLite, so it survives restarts, and **New chat** clears it. Only the last 12 messages are sent with each new one. This keeps every message cheap, however long the conversation gets. A reply can take at most 6 model calls and 25 seconds.
-
-There’s deliberately no daily message limit. To stop scripts from running up costs, a customer can send at most 10 messages in 30 seconds and must wait for each reply before sending the next. A message can be at most 500 characters.
-
-If the model is unavailable, the assistant says so, and search keeps working.
+The model never changes the basket or sets a price. **Add** puts the product in the basket the same way the shop page does, so prices always come from the server.
 
 ### Staying on topic
 
 The prompt in `chat.js` lists what the assistant may help with: products, prices, the basket, meal ideas using eGrocer produce, and simple sums about eGrocer prices, such as “how much are 3 kg of carrots?”. Everything else, including general maths, homework, coding, writing and trivia, gets one fixed reply: “Sorry, I can only help with shopping at eGrocer…”. The prompt gives examples of both.
-
-A prompt can’t guarantee this, so the server also checks every answer. It replaces a reply with the fixed reply, without product suggestions, if the reply:
-
-- contains the fixed reply’s wording,
-- is longer than 700 characters, or
-- contains code or maths notation.
-
-Each model call is also capped at 1,000 tokens. That leaves room for reasoning and a short answer, but not for an essay.
 
 ### Changing provider
 
 `llm/openai.js` is the only file that knows about OpenAI. It converts the assistant’s messages and tools, which aren’t tied to any provider, into an OpenAI request, and converts the response back. To use another provider, such as Claude, write another adapter with the same shape and select it in `server.js`.
 
 ## API reference
-
-All endpoints take and return JSON. Every endpoint except register, login and logout needs the session cookie set when you register or sign in.
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
@@ -132,16 +113,12 @@ npm test                          # all tests
 node --test test/shop.test.js     # one file
 ```
 
-The tests need no API key and run offline. They are HTTP integration tests that start the real server with a temporary SQLite database. A scripted stand-in replaces the model.
-
 | File | Covers |
 | --- | --- |
 | `test/auth.test.js` | Registration, password checks, session rotation and expiry, throttling and logout |
 | `test/shop.test.js` | Catalogue, basket, checkout, input validation, server-side pricing, blocking cross-origin writes, persistence across restarts, per-account access and duplicate checkouts |
 | `test/search.test.js` | Name, typo, category and partial-name search, and the assistant’s catalogue filters |
 | `test/chat.test.js` | Assistant tool use, saved conversations, privacy, validation, model failures, burst limits and the off-topic check |
-
-Browser interaction and the real model’s answers aren’t covered.
 
 ## Project layout
 
