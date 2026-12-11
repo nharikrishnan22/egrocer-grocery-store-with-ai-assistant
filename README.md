@@ -110,7 +110,7 @@ Use a made-up email address and delivery address when testing. The checkout does
 
 ## Search
 
-`GET /api/search?q=…` responds instantly and doesn’t use a model. It matches in two ways:
+Search responds instantly and doesn’t use a model. It matches in two ways:
 
 1. **Names.** A product name, including a typo or slang (“bannana”, “potatos”, “spuds”), returns exactly those products. So does a category on its own, such as “fruit” or “veg”.
 2. **Partial names.** Every word of the query must be the start of a product name, so “carr” finds carrots and “cherr” finds cherries.
@@ -119,7 +119,7 @@ Questions about meaning, such as “something for a pie”, find nothing here. I
 
 ## Shopping assistant
 
-`POST /api/chat` sends a message to a language model (OpenAI’s `gpt-5.4-mini` by default). The model answers using three read-only tools in `chat.js`:
+The assistant sends each message to a language model (OpenAI’s `gpt-5.4-mini` by default). The model answers using three read-only tools in `chat.js`:
 
 | Tool | What it does |
 | --- | --- |
@@ -127,7 +127,7 @@ Questions about meaning, such as “something for a pie”, find nothing here. I
 | `view_basket` | Reads the customer’s basket. |
 | `show_products` | Attaches product suggestions, which the shop shows with **Add** buttons. |
 
-The model never changes the basket or sets a price. **Add** uses the normal basket API, so prices always come from the server. Any product id the model suggests is checked against the catalogue.
+The model never changes the basket or sets a price. **Add** puts the product in the basket the same way the shop page does, so prices always come from the server. Any product id the model suggests is checked against the catalogue.
 
 Each customer’s conversation is stored in SQLite, so it survives restarts, and **New chat** clears it. Only the last 12 messages are sent with each new one. This keeps every message cheap, however long the conversation gets. A reply can take at most 6 model calls and 25 seconds.
 
