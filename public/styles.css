@@ -39,7 +39,7 @@ p { line-height: 1.5; }
 .hero { padding: clamp(1.6rem, 5vw, 3.7rem); }
 .hero p:last-child, .login-intro p:last-of-type { color: #d3e7db; margin: 0; }
 .hero .eyebrow, .login-intro .eyebrow { color: #a9e1c4; }
-.section-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: .75rem; margin-top: 1.5rem; }
 .section-heading h2 { margin: 0; }
 .button { min-height: 42px; padding: .62rem .95rem; border-radius: .5rem; border: 1px solid transparent; font: inherit; font-weight: 680; line-height: 1.15; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
 .primary { color: white; background: var(--brand); }
