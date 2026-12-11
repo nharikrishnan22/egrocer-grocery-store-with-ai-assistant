@@ -28,9 +28,9 @@ npm start
 
 This runs the shop with search only.
 
-### Turning on the shopping assistant
+### Turning on the optional AI shopping assistant
 
-The assistant needs an OpenAI API key, which you can create at https://platform.openai.com/api-keys.
+You will need  OpenAI API key, which you can create at https://platform.openai.com/api-keys.
 
 1. Copy `.env.example` to a new file called `.env`. On macOS or Linux, run `cp .env.example .env`. On Windows, run `copy .env.example .env`.
 2. Open `.env` and paste your key after `OPENAI_API_KEY=`.
