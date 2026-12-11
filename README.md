@@ -2,7 +2,7 @@
 
 eGrocer is a demo online fruit and vegetable shop with accounts, a basket, checkout, printable invoices, typo-tolerant search and an optional AI shopping assistant. It runs on Node.js and SQLite, and its one npm dependency, `openai`, is used only by the assistant.
 
-The assistant uses a large language model (OpenAI’s `gpt-5.4-mini` by default) with tool calling. The model looks up the catalogue and basket only through read-only tools, and the server checks every reply before showing it.
+The assistant uses OpenAI’s `gpt-5.4-mini` by default with tool calling. The model looks up the catalogue and basket only through read-only tools, and the server checks every reply before showing it.
 
 <!-- Screenshot: the shop page, e.g. docs/shop.png -->
 ![The eGrocer shop page](docs/shop.png)
@@ -10,33 +10,10 @@ The assistant uses a large language model (OpenAI’s `gpt-5.4-mini` by default)
 ## Features
 
 - **Accounts.** Register and sign in with an email address and password. Sessions can be revoked, and repeated sign-in attempts are throttled.
-- **Search.** Finds products by name, typo, slang or category, such as “bannana”, “spuds” or “fruit”, without calling a model.
+- **Search.** Finds products by name, typo, slang or category, such as “bannana”, “potatoes” or “fruit”, without calling a model.
 - **Shopping assistant.** An optional chat that answers questions such as “what’s under £1?” or “something for a pie” and suggests products with **Add** buttons. It stays on shopping topics and can’t change prices or the basket.
 - **Basket and checkout.** Baskets are saved to your account. The server calculates every price, and if a checkout is submitted twice, only one order is placed.
 - **Orders and invoices.** Revisit past orders and print an invoice.
-
-## Why it’s built this way
-
-<!-- Placeholder: why you built eGrocer and what you set out to learn or show. -->
-
-- **Plain Node.js and SQLite.** Node’s built-in HTTP server, `node:sqlite` and test runner cover everything the shop needs, so there is no framework to learn or keep updated. The only dependency is the OpenAI SDK.
-- **Search without a model.** Most shoppers type a product name. Answering that instantly and for free leaves the model for the questions that need it.
-- **The server decides prices.** Prices are stored in integer pence. The browser sends only product ids and quantities, and each order keeps a copy of its prices so later price changes don’t alter old invoices.
-
-### Challenges
-
-- **Keeping the assistant on topic.** A prompt alone can’t stop a model from answering homework or trivia, so the server also checks every reply. See [Staying on topic](#staying-on-topic).
-- **Duplicate checkouts.** A double click or a retry must not place two orders. Each checkout request carries an ID, and repeats of it return the same order.
-- **Tests before code.** The HTTP tests were written first and failed until each feature existed. This was done in turn for authentication, then shopping, then the assistant.
-
-### Limitations and next steps
-
-<!-- Placeholder: check these and add your own plans. -->
-
-- The checkout takes no payment, and totals include no VAT.
-- The catalogue is a fixed list of eight products, with no admin screen to change it.
-- Browser interaction isn’t covered by automated tests.
-- The assistant has only an OpenAI adapter. A Claude adapter could be added.
 
 ## Install and run
 
